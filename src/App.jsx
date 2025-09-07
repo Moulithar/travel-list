@@ -41,11 +41,11 @@ function Item({ item, onPack }) {
 
 function Form({ onAddItems }) {
   const [description, setDescription] = useState("");
-  const [quantity, setQuantity] = useState("");
+  const [quantity, setQuantity] = useState(1);
 
   const handleReset = () => {
     setDescription("");
-    setQuantity("");
+    setQuantity(1);
   };
 
   const handleSubmit = (e) => {
@@ -66,11 +66,11 @@ function Form({ onAddItems }) {
     >
       <h3>What do you need for your 😍 trip?</h3>
       <select
-        onChange={(e) => setQuantity(e.target.value)}
-        defaultValue={quantity}
+        onChange={(e) => setQuantity(+e.target.value)}
+        value={quantity}
       >
         {Array.from({ length: 20 }, (_, i) => (
-          <option value={i + 1} defaultValue={0} key={i}>
+          <option value={i + 1} key={i}>
             {i + 1}
           </option>
         ))}
